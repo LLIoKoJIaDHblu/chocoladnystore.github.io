@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chocoladny Store - Аккаунты, буст и фарм серебра в Tanks Blitz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8a2be2; /* Фиолетовый */
+            --primary-dark: #6a1cb0;
+            --secondary: #ff2a6d; /* Красный/розовый */
+            --secondary-dark: #d6004c;
+            --accent: #ffcc00;
+            --light: #f8f0ff;
+            --dark: #2a0039;
+            --gray: #8a759e;
+            --success: #00cc7a;
+            --danger: #ff4757;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0f0015;
+            color: var(--light);
+            line-height: 1.6;
+            background-image: radial-gradient(circle at 20% 50%, rgba(138, 43, 226, 0.15) 0%, transparent 20%),
+                              radial-gradient(circle at 80% 20%, rgba(255, 42, 109, 0.1) 0%, transparent 20%);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 30%, var(--secondary) 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(138, 43, 226, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            filter: drop-shadow(0 0 5px rgba(255, 204, 0, 0.5));
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .logo-text span {
+            color: var(--accent);
+        }
+        
+        .logo-text p {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: -5px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: all 0.3s;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        nav a.active {
+            color: var(--accent);
+        }
+        
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--accent);
+            border-radius: 3px;
+            box-shadow: 0 0 8px var(--accent);
+        }
+        
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--secondary);
+            color: white;
+            font-size: 0.7rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .mobile-menu-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(42, 0, 57, 0.9) 0%, rgba(106, 28, 176, 0.8) 100%), 
+                        url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 42, 109, 0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(138, 43, 226, 0.2) 0%, transparent 50%);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 3.2rem;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(to right, #fff, var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            transition: width 0.5s;
+            z-index: -1;
+        }
+        
+        .btn:hover::before {
+            width: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.6);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--secondary), var(--primary-dark));
+        }
+        
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            margin: 4rem 0 3rem;
+            font-size: 2.5rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            margin: 0.8rem auto;
+            border-radius: 2px;
+        }
+        
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            padding: 0.8rem 1.8rem;
+            background-color: rgba(138, 43, 226, 0.2);
+            border: 2px solid var(--primary);
+            color: white;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .category-btn.active, .category-btn:hover {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-color: transparent;
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.3);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+        
+        .product-card {
+            background: linear-gradient(145deg, rgba(42, 0, 57, 0.8), rgba(106, 28, 176, 0.4));
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.4s, box-shadow 0.4s;
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(138, 43, 226, 0.4);
+            border-color: var(--primary);
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+        
+        .product-img {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .product-info {
+            padding: 2rem;
+        }
+        
+        .product-category {
+            display: inline-block;
+            background-color: rgba(255, 42, 109, 0.2);
+            color: var(--accent);
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            margin-bottom: 0.8rem;
+            border: 1px solid rgba(255, 42, 109, 0.3);
+        }
+        
+        .product-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: white;
+        }
+        
+        .product-description {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .btn-add-to-cart {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(138, 43, 226, 0.3);
+        }
+        
+        .btn-add-to-cart:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(138, 43, 226, 0.5);
+        }
+        
+        /* Admin Panel */
+        .admin-panel {
+            background: linear-gradient(145deg, rgba(42, 0, 57, 0.9), rgba(106, 28, 176, 0.6));
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 5rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(138, 43, 226, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .admin-panel::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 42, 109, 0.1) 0%, transparent 70%);
+            z-index: 0;
+        }
+        
+        .admin-title {
+            color: white;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .admin-login {
+            position: relative;
+            z-index: 1;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: rgba(42, 0, 57, 0.7);
+            border-radius: 10px;
+            border: 1px solid var(--primary);
+        }
+        
+        .admin-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .form-control {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(138, 43, 226, 0.5);
+            border-radius: 8px;
+            font-size: 1rem;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(255, 42, 109, 0.2);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+        
+        /* Payment Section */
+        .payment-section {
+            background: linear-gradient(145deg, rgba(42, 0, 57, 0.9), rgba(106, 28, 176, 0.6));
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 5rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(138, 43, 226, 0.4);
+        }
+        
+        .payment-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            background: rgba(42, 0, 57, 0.5);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 1.5rem;
+        }
+        
+        .card-details {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.2rem;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--accent);
+        }
+        
+        .card-number {
+            font-family: monospace;
+            letter-spacing: 2px;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .copy-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* Cart Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: linear-gradient(145deg, rgba(42, 0, 57, 0.95), rgba(106, 28, 176, 0.8));
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 2.5rem;
+            box-shadow: 0 20px 50px rgba(138, 43, 226, 0.5);
+            border: 2px solid var(--primary);
+            position: relative;
+        }
+        
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 1.5rem;
+        }
+        
+        .modal-title {
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.7);
+            transition: all 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--secondary);
+            transform: scale(1.2);
+        }
+        
+        .cart-items {
+            margin-bottom: 2.5rem;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .cart-item-info h4 {
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+        
+        .cart-item-price {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--dark) 100%);
+            color: white;
+            padding: 4rem 0 2rem;
+            border-top: 2px solid var(--accent);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            color: var(--accent);
+            margin-bottom: 1.8rem;
+            font-size: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a, .footer-links span {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.7rem;
+            }
+            
+            .admin-form, .payment-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+            
+            nav {
+                display: none;
+                width: 100%;
+                margin-top: 1.5rem;
+                order: 3;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 3.5rem 0;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-panel, .payment-section {
+                padding: 1.8rem;
+            }
+            
+            .modal-content {
+                padding: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>CHOCOLADNY STORE</h1>
+                    <p>World of Tanks Blitz услуги</p>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home" class="active">Главная</a></li>
+                    <li><a href="#products">Товары</a></li>
+                    <li><a href="#payment">Оплата</a></li>
+                    <li><a href="#admin">Админ-панель</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                    <li>
+                        <div class="cart-icon" id="cartIcon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>CHOCOLADNY STORE</h2>
+                <p>Аккаунты, буст и фарм серебра в World of Tanks Blitz. Быстро, безопасно и с гарантией. Лучшие предложения на рынке!</p>
+                <a href="#products" class="btn">Смотреть предложения</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="container">
+            <h2 class="section-title">Наши предложения</h2>
+            
+            <div class="categories">
+                <button class="category-btn active" data-category="all">Все товары</button>
+                <button class="category-btn" data-category="accounts">Аккаунты</button>
+                <button class="category-btn" data-category="boost">Буст</button>
+                <button class="category-btn" data-category="silver">Фарм серебра</button>
+                <button class="category-btn" data-category="other">Другое</button>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section id="payment">
+        <div class="container">
+            <h2 class="section-title">Оплата</h2>
+            
+            <div class="payment-section">
+                <h3 class="admin-title">Способы оплаты</h3>
+                <p style="text-align: center; margin-bottom: 1.5rem; font-size: 1.1rem;">Для оплаты выберите товары в корзине, затем переведите сумму на нашу карту</p>
+                
+                <div class="payment-info">
+                    <div style="text-align: center;">
+                        <h4 style="color: var(--accent); margin-bottom: 1rem;">Банковская карта</h4>
+                        <p>Перевод на карту Сбербанк</p>
+                    </div>
+                    
+                    <div class="card-details">
+                        <i class="fas fa-credit-card" style="font-size: 1.5rem; color: var(--accent);"></i>
+                        <span class="card-number" id="cardNumber">2204 3210 7560 3746</span>
+                        <button class="copy-btn" onclick="copyCardNumber()">
+                            <i class="fas fa-copy"></i> Копировать
+                        </button>
+                    </div>
+                    
+                    <div style="text-align: center; color: rgba(255, 255, 255, 0.8);">
+                        <p><i class="fas fa-info-circle"></i> После оплаты пришлите чек в Telegram @LLIoKoJIaDKa</p>
+                        <p>Товар будет доставлен в течение 24 часов после подтверждения оплаты</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel -->
+    <section id="admin">
+        <div class="container">
+            <h2 class="section-title">Админ-панель</h2>
+            
+            <div class="admin-panel">
+                <h3 class="admin-title">Добавление новых товаров</h3>
+                
+                <div class="admin-login" id="adminLogin">
+                    <h4 style="text-align: center; margin-bottom: 1.5rem; color: var(--accent);">Требуется авторизация</h4>
+                    <div class="form-group full-width">
+                        <label for="adminPassword">Пароль администратора</label>
+                        <input type="password" id="adminPassword" class="form-control" placeholder="Введите пароль">
+                    </div>
+                    <div class="form-group full-width" style="margin-top: 1rem;">
+                        <button class="btn" style="width: 100%;" onclick="adminLogin()">Войти в админ-панель</button>
+                    </div>
+                </div>
+                
+                <form id="addProductForm" class="admin-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="productName">Название товара</label>
+                        <input type="text" id="productName" class="form-control" placeholder="Например: Аккаунт с ИС-7" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productCategory">Категория</label>
+                        <select id="productCategory" class="form-control" required>
+                            <option value="accounts">Аккаунты</option>
+                            <option value="boost">Буст</option>
+                            <option value="silver">Фарм серебра</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productPrice">Цена (руб.)</label>
+                        <input type="number" id="productPrice" class="form-control" placeholder="1500" min="0" step="10" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productImage">Иконка товара (Font Awesome)</label>
+                        <input type="text" id="productImage" class="form-control" placeholder="fas fa-tank" value="fas fa-tank">
+                        <small style="color: rgba(255, 255, 255, 0.6); margin-top: 5px;">Используйте классы Font Awesome</small>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="productDescription">Описание товара</label>
+                        <textarea id="productDescription" class="form-control" placeholder="Подробное описание товара..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <button type="submit" class="btn" style="width: 100%; padding: 1.2rem;">Добавить товар</button>
+                    </div>
+                    <div class="form-group full-width" style="text-align: center;">
+                        <button type="button" class="btn" style="background: rgba(255, 71, 87, 0.8);" onclick="adminLogout()">Выйти из админ-панели</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Ваша корзина</h3>
+                <button class="close-modal" id="closeCartModal">&times;</button>
+            </div>
+            
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be loaded here dynamically -->
+            </div>
+            
+            <div class="cart-total">
+                <span>Итого к оплате:</span>
+                <span id="cartTotalPrice">0 руб.</span>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn" id="checkoutBtn" style="padding: 1rem 3rem;">Перейти к оплате</button>
+                <p style="margin-top: 1rem; color: rgba(255, 255, 255, 0.7); font-size: 0.9rem;">После оформления заказа переведите сумму на карту и пришлите чек в Telegram</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contacts">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Chocoladny Store</h3>
+                    <p>Мы предоставляем лучшие услуги по бусту аккаунтов, продаже аккаунтов и фарму серебра в World of Tanks Blitz. Работаем с 2020 года.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Категории</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-tank"></i><a href="#products" data-category="accounts">Аккаунты</a></li>
+                        <li><i class="fas fa-arrow-up"></i><a href="#products" data-category="boost">Буст аккаунта</a></li>
+                        <li><i class="fas fa-coins"></i><a href="#products" data-category="silver">Фарм серебра</a></li>
+                        <li><i class="fas fa-gamepad"></i><a href="#products" data-category="other">Другие услуги</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i><span>chocoladny@bk.ru</span></li>
+                        <li><i class="fas fa-phone"></i><span>8 (916) 654-60-33</span></li>
+                        <li><i class="fab fa-telegram"></i><span>@LLIoKoJIaDKa</span></li>
+                        <li><i class="fas fa-clock"></i><span>Работаем 24/7</span></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Гарантии</h3>
+                    <p>Все услуги предоставляются с гарантией безопасности аккаунта. Мы используем только безопасные методы прокачки. Возврат средств в случае проблем.</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Chocoladny Store. Все права защищены.</p>
+                <p>World of Tanks Blitz является зарегистрированной торговой маркой Wargaming Group Limited.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initial products data
+        let products = [
+            {
+                id: 1,
+                name: "Аккаунт с ИС-7",
+                category: "accounts",
+                price: 3500,
+                image: "fas fa-tank",
+                description: "Аккаунт 10 уровня с легендарным ИС-7, 15000 золота и 5.000.000 серебра. 100+ премиум танков."
+            },
+            {
+                id: 2,
+                name: "Буст до 10 уровня",
+                category: "boost",
+                price: 2800,
+                image: "fas fa-arrow-up",
+                description: "Прокачаем ваш аккаунт до 10 уровня за 3-5 дней. Гарантия безопасности аккаунта."
+            },
+            {
+                id: 3,
+                name: "Фарм 5.000.000 серебра",
+                category: "silver",
+                price: 1200,
+                image: "fas fa-coins",
+                description: "Нафармим 5.000.000 серебра за 48 часов на вашем аккаунте. Высокая эффективность."
+            },
+            {
+                id: 4,
+                name: "Аккаунт с Объектом 140",
+                category: "accounts",
+                price: 4200,
+                image: "fas fa-tank",
+                description: "Аккаунт 10 уровня с Объектом 140, 20000 золота, 8.000.000 серебра. Топовый аккаунт."
+            },
+            {
+                id: 5,
+                name: "Буст рейтинга +30%",
+                category: "boost",
+                price: 2200,
+                image: "fas fa-chart-line",
+                description: "Поднимем ваш рейтинг на 30% за неделю. Профессиональные игроки с рейтингом 65%+."
+            },
+            {
+                id: 6,
+                name: "Фарм 10.000.000 серебра",
+                category: "silver",
+                price: 2000,
+                image: "fas fa-coins",
+                description: "Нафармим 10.000.000 серебра за 5 дней. Максимальная эффективность, онлайн 24/7."
+            },
+            {
+                id: 7,
+                name: "Обучение от топ-игрока",
+                category: "other",
+                price: 1500,
+                image: "fas fa-graduation-cap",
+                description: "Индивидуальные уроки от топ-игрока с рейтингом 70%+. Улучшите свои навыки игры."
+            },
+            {
+                id: 8,
+                name: "Набор новичка PRO",
+                category: "other",
+                price: 999,
+                image: "fas fa-box-open",
+                description: "Включает 30 дней премиума, 5000 золота, 1.000.000 серебра и 3 премиум танка 6 уровня."
+            }
+        ];
+
+        // Cart data
+        let cart = [];
+        let isAdmin = false;
+        const ADMIN_PASSWORD = "chocoladny2023";
+        
+        // DOM elements
+        const productsGrid = document.getElementById('productsGrid');
+        const cartCount = document.getElementById('cartCount');
+        const cartModal = document.getElementById('cartModal');
+        const cartIcon = document.getElementById('cartIcon');
+        const closeCartModal = document.getElementById('closeCartModal');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotalPrice = document.getElementById('cartTotalPrice');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const addProductForm = document.getElementById('addProductForm');
+        const adminLoginSection = document.getElementById('adminLogin');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        const footerLinks = document.querySelectorAll('.footer-links a[data-category]');
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts('all');
+            updateCartCount();
+            setupEventListeners();
+            
+            // Check admin status
+            const savedAdminStatus = localStorage.getItem('chocoladnyAdmin');
+            if (savedAdminStatus === 'true') {
+                isAdmin = true;
+                adminLogin();
+            }
+            
+            // Load cart from localStorage if available
+            const savedCart = localStorage.getItem('chocoladnyCart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+                updateCartCount();
+            }
+        });
+        
+        // Set up event listeners
+        function setupEventListeners() {
+            // Cart modal
+            cartIcon.addEventListener('click', openCartModal);
+            closeCartModal.addEventListener('click', closeCart);
+            
+            // Category filtering
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    
+                    // Update active button
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Render filtered products
+                    renderProducts(category);
+                });
+            });
+            
+            // Add product form
+            addProductForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (!isAdmin) {
+                    alert('Требуется авторизация администратора!');
+                    return;
+                }
+                
+                const name = document.getElementById('productName').value;
+                const category = document.getElementById('productCategory').value;
+                const price = parseInt(document.getElementById('productPrice').value);
+                const image = document.getElementById('productImage').value;
+                const description = document.getElementById('productDescription').value;
+                
+                // Create new product
+                const newProduct = {
+                    id: products.length + 1,
+                    name: name,
+                    category: category,
+                    price: price,
+                    image: image,
+                    description: description
+                };
+                
+                // Add to products array
+                products.push(newProduct);
+                
+                // Re-render products
+                const activeCategory = document.querySelector('.category-btn.active').getAttribute('data-category');
+                renderProducts(activeCategory);
+                
+                // Reset form
+                addProductForm.reset();
+                document.getElementById('productImage').value = 'fas fa-tank';
+                
+                // Show success message
+                showNotification('Товар успешно добавлен!', 'success');
+            });
+            
+            // Checkout button
+            checkoutBtn.addEventListener('click', function() {
+                if (cart.length === 0) {
+                    showNotification('Ваша корзина пуста!', 'error');
+                    return;
+                }
+                
+                const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                const orderDetails = cart.map(item => `${item.name} x${item.quantity} = ${item.price * item.quantity} руб.`).join('\n');
+                
+                const message = `Заказ успешно оформлен!\n\nДетали заказа:\n${orderDetails}\n\nИтого: ${totalPrice} руб.\n\nДля завершения оплаты:\n1. Переведите ${totalPrice} руб. на карту 2204 3210 7560 3746\n2. Пришлите чек в Telegram: @LLIoKoJIaDKa\n3. Укажите номер заказа: #${Date.now().toString().slice(-6)}\n\nТовар будет доставлен в течение 24 часов после подтверждения оплаты.`;
+                
+                alert(message);
+                cart = [];
+                updateCart();
+                closeCart();
+            });
+            
+            // Mobile menu
+            mobileMenuBtn.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+            });
+            
+            // Category links in footer
+            footerLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const category = this.getAttribute('data-category');
+                    
+                    // Update active button
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    document.querySelector(`.category-btn[data-category="${category}"]`).classList.add('active');
+                    
+                    // Render filtered products
+                    renderProducts(category);
+                    
+                    // Scroll to products
+                    document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Close mobile menu if open
+                    mainNav.classList.remove('active');
+                });
+            });
+            
+            // Close cart modal when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target === cartModal) {
+                    closeCart();
+                }
+            });
+            
+            // Navigation links
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href').substring(1);
+                        const targetElement = document.getElementById(targetId);
+                        
+                        if (targetElement) {
+                            targetElement.scrollIntoView({ behavior: 'smooth' });
+                            
+                            // Update active nav link
+                            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                            this.classList.add('active');
+                            
+                            // Close mobile menu if open
+                            mainNav.classList.remove('active');
+                        }
+                    }
+                });
+            });
+        }
+        
+        // Admin login function
+        window.adminLogin = function() {
+            const password = document.getElementById('adminPassword').value;
+            
+            if (password === ADMIN_PASSWORD) {
+                isAdmin = true;
+                adminLoginSection.style.display = 'none';
+                addProductForm.style.display = 'grid';
+                localStorage.setItem('chocoladnyAdmin', 'true');
+                showNotification('Вы вошли в админ-панель!', 'success');
+            } else {
+                showNotification('Неверный пароль!', 'error');
+            }
+        }
+        
+        // Admin logout function
+        window.adminLogout = function() {
+            isAdmin = false;
+            adminLoginSection.style.display = 'block';
+            addProductForm.style.display = 'none';
+            document.getElementById('adminPassword').value = '';
+            localStorage.removeItem('chocoladnyAdmin');
+            showNotification('Вы вышли из админ-панели', 'info');
+        }
+        
+        // Copy card number to clipboard
+        window.copyCardNumber = function() {
+            const cardNumber = document.getElementById('cardNumber').textContent;
+            navigator.clipboard.writeText(cardNumber.replace(/\s/g, ''))
+                .then(() => {
+                    showNotification('Номер карты скопирован в буфер обмена!', 'success');
+                })
+                .catch(err => {
+                    showNotification('Ошибка копирования', 'error');
+                });
+        }
+        
+        // Show notification
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                color: white;
+                font-weight: 600;
+                z-index: 3000;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+                animation: slideIn 0.3s ease-out;
+            `;
+            
+            if (type === 'success') {
+                notification.style.backgroundColor = 'var(--success)';
+            } else if (type === 'error') {
+                notification.style.backgroundColor = 'var(--danger)';
+            } else {
+                notification.style.backgroundColor = 'var(--primary)';
+            }
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-in';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+            
+            // Add keyframes for animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Render products based on category
+        function renderProducts(category) {
+            productsGrid.innerHTML = '';
+            
+            const filteredProducts = category === 'all' 
+                ? products 
+                : products.filter(product => product.category === category);
+            
+            if (filteredProducts.length === 0) {
+                productsGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; font-size: 1.3rem; color: rgba(255, 255, 255, 0.7); padding: 3rem;">Товары в этой категории пока отсутствуют</p>';
+                return;
+            }
+            
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                // Translate category to Russian
+                let categoryName = '';
+                switch(product.category) {
+                    case 'accounts': categoryName = 'Аккаунты'; break;
+                    case 'boost': categoryName = 'Буст'; break;
+                    case 'silver': categoryName = 'Фарм серебра'; break;
+                    default: categoryName = 'Другое';
+                }
+                
+                productCard.innerHTML = `
+                    <div class="product-img">
+                        <i class="${product.image} fa-3x"></i>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">${categoryName}</span>
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-price">${product.price} руб.</div>
+                        <div class="product-actions">
+                            <button class="btn-add-to-cart" data-id="${product.id}">В корзину</button>
+                            <button class="btn" onclick="showProductDetails(${product.id})" style="padding: 0.8rem 1.5rem;">Подробнее</button>
+                        </div>
+                    </div>
+                `;
+                
+                productsGrid.appendChild(productCard);
+            });
+            
+            // Add event listeners to "Add to cart" buttons
+            document.querySelectorAll('.btn-add-to-cart').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    addToCart(productId);
+                });
+            });
+        }
+        
+        // Add product to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            
+            if (!product) return;
+            
+            // Check if product already in cart
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            showNotification(`Товар "${product.name}" добавлен в корзину!`, 'success');
+        }
+        
+        // Update cart UI
+        function updateCart() {
+            updateCartCount();
+            updateCartModal();
+            saveCartToStorage();
+        }
+        
+        // Update cart count in header
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+        }
+        
+        // Open cart modal
+        function openCartModal() {
+            updateCartModal();
+            cartModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Close cart modal
+        function closeCart() {
+            cartModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Update cart modal content
+        function updateCartModal() {
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: rgba(255, 255, 255, 0.7); padding: 2rem;">Ваша корзина пуста</p>';
+                cartTotalPrice.textContent = '0 руб.';
+                return;
+            }
+            
+            let totalPrice = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                totalPrice += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <div class="cart-item-price">${item.price} руб. × ${item.quantity} = ${itemTotal} руб.</div>
+                    </div>
+                    <div>
+                        <button class="btn" onclick="changeQuantity(${item.id}, -1)" style="padding: 0.5rem 0.8rem; margin-right: 0.5rem; background: rgba(255,255,255,0.1);">-</button>
+                        <span style="font-weight: bold;">${item.quantity}</span>
+                        <button class="btn" onclick="changeQuantity(${item.id}, 1)" style="padding: 0.5rem 0.8rem; margin-left: 0.5rem; background: rgba(255,255,255,0.1);">+</button>
+                        <button class="btn" onclick="removeFromCart(${item.id})" style="background-color: rgba(255, 71, 87, 0.8); color: white; padding: 0.5rem 0.8rem; margin-left: 1rem;">Удалить</button>
+                    </div>
+                `;
+                
+                cartItems.appendChild(cartItem);
+            });
+            
+            cartTotalPrice.textContent = `${totalPrice} руб.`;
+        }
+        
+        // Change quantity of item in cart
+        window.changeQuantity = function(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            
+            if (!item) return;
+            
+            item.quantity += change;
+            
+            if (item.quantity <= 0) {
+                removeFromCart(productId);
+            } else {
+                updateCart();
+            }
+        };
+        
+        // Remove item from cart
+        window.removeFromCart = function(productId) {
+            const item = cart.find(item => item.id === productId);
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+            if (item) {
+                showNotification(`Товар "${item.name}" удален из корзины`, 'info');
+            }
+        };
+        
+        // Show product details
+        window.showProductDetails = function(productId) {
+            const product = products.find(p => p.id === productId);
+            
+            if (!product) return;
+            
+            // Translate category to Russian
+            let categoryName = '';
+            switch(product.category) {
+                case 'accounts': categoryName = 'Аккаунты'; break;
+                case 'boost': categoryName = 'Буст'; break;
+                case 'silver': categoryName = 'Фарм серебра'; break;
+                default: categoryName = 'Другое';
+            }
+            
+            const detailsHtml = `
+                <h3 style="color: var(--accent); margin-bottom: 1rem;">${product.name}</h3>
+                <p><strong>Категория:</strong> ${categoryName}</p>
+                <p><strong>Цена:</strong> <span style="color: var(--accent); font-weight: bold;">${product.price} руб.</span></p>
+                <p><strong>Описание:</strong> ${product.description}</p>
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn" onclick="addToCart(${product.id}); document.querySelector('.close-modal').click();" style="margin-right: 1rem;">Добавить в корзину</button>
+                    <button class="btn" onclick="document.querySelector('.close-modal').click();" style="background: rgba(255,255,255,0.1);">Закрыть</button>
+                </div>
+            `;
+            
+            // Create modal for product details
+            const modal = document.createElement('div');
+            modal.className = 'modal active';
+            modal.innerHTML = `
+                <div class="modal-content" style="max-width: 500px;">
+                    <div class="modal-header">
+                        <h3 class="modal-title">Детали товара</h3>
+                        <button class="close-modal" onclick="this.parentElement.parentElement.remove();">&times;</button>
+                    </div>
+                    <div style="padding: 1.5rem 0;">
+                        ${detailsHtml}
+                    </div>
+                </div>
+            `;
+            
+            modal.querySelector('.close-modal').addEventListener('click', function() {
+                modal.remove();
+            });
+            
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+            
+            document.body.appendChild(modal);
+            document.body.style.overflow = 'hidden';
+        };
+        
+        // Save cart to localStorage
+        function saveCartToStorage() {
+            localStorage.setItem('chocoladnyCart', JSON.stringify(cart));
+        }
+    </script>
+</body>
+</html>
